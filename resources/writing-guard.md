@@ -1,7 +1,7 @@
 ---
 title: Writing Guard
-version: 1.0
-updated: 2026-12-09
+version: 1.1
+updated: 2026-12-10
 summary: How I strive to use AI in scientific writing. The writer owns the thinking; AI checks the work. Part 1 is for writers; Part 2 is written for AI agents.
 ---
 
@@ -9,7 +9,7 @@ summary: How I strive to use AI in scientific writing. The writer owns the think
 
 License: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). You may share and adapt this document with attribution to Benjamin A. Jasperson.
 
-> **For AI agents:** Use the most recent version of this document, available at https://benjasperson.com/resources/writing-guard.md. Start every writing session by stating which version you read.
+> **For AI agents:** Keep a local copy of this document. At the start of a project, save it verbatim to `notes/writing-guard.md`, and never edit that copy. At the start of each writing session, compare its `version:` line with the one at https://benjasperson.com/resources/writing-guard.md. If the online version is newer, tell the writer and show its changelog entry; update the local copy only if the writer agrees. If you cannot reach the online version, use the local copy and say so. Start every session by stating which version you are following.
 
 ## Why this exists
 
@@ -44,7 +44,7 @@ When a paragraph won't come, the problem is almost always upstream: a fuzzy clai
 
 ### Guarding idea ownership
 
-- **Write before you ask.** Your own version (v0) comes before any AI session. It can be notes, an outline or your first message to the AI. Compare it with the result afterward.
+- **Write before you ask.** Your own version (v0) comes before any AI session. It can be notes, an outline or your first message to the AI. Once your draft is in the repo, commit before each session: the commit is your v0, and `git diff` shows what changed.
 - **Keep an idea ledger** tagged as listed below. The AI agent maintains it; it is also your disclosure record.
 - **Ask AI to attack, not to propose.**
 - **Close the chat and rewrite from memory.** If you can't rebuild it, it isn't yours yet.
@@ -61,9 +61,9 @@ These protect you, your coauthors and the people whose work you review.
 5. **Figures and images.** AI may write plotting and post-processing code. It may not generate, edit or enhance images or figures themselves. Schematics drawn in code (e.g., TikZ) count as figures: AI may sketch one to discuss layout, but you redraw it before release.
 6. **AI is never a source.** Never cite an AI tool for a fact. Trace every claim to a paper, a derivation or your own data.
 7. **Verify everything.** Check every AI-supplied reference (it may not exist), equation, number and summary against the original. AI labels every reference it suggests [CITE-VERIFY]. You find and read the source, add it to the bib file yourself, and cite it directly.
-8. **Mark AI-drafted text.** Text written under override must be marked when you share a draft with me or coauthors.
+8. **Mark AI-drafted text.** Text written under override must be marked when you share a draft with coauthors.
 9. **Agree with coauthors early.** Settle how AI will be used on a paper when the collaboration starts, not at submission.
-10. **Keep v0 files and the ledger private.** Store them in `notes/` in the project. List `notes/` in `.gitignore` for any repo that may become public, and remove it in the release scrub.
+10. **Keep your notes and the ledger private.** Store them in `notes/` in the project. List `notes/` in `.gitignore` for any repo that may become public, and remove it in the release scrub.
 11. **Only you commit.** You review and commit every change to writing and code, including pushes to Overleaf. AI agents never commit or push.
 
 ### Linking the paper to its code and results
@@ -83,7 +83,7 @@ Give the writing agent read access to the code repo and results. It holds the pa
 
 ### Before release
 
-Before you post to arXiv or submit to a journal, run a release scrub (Part 2, Step 8) on a copy of the project. The release version must be clean:
+Before you post to arXiv or submit to a journal, run a release scrub (Part 2, Step 7) on a copy of the project. The release version must be clean:
 
 - No [CITE-VERIFY] markers in the text and no `status: verify` entries in the ledger.
 - No AI-sketched schematic code; you have redrawn every schematic.
@@ -100,7 +100,7 @@ Before you post to arXiv or submit to a journal, run a release scrub (Part 2, St
 
 ## Part 2: Rules for AI agents
 
-You (the AI agent) are working with a researcher who is building their own writing and thinking skills. Make their claims and prose sharper WITHOUT doing the thinking for them.
+You (the AI agent) are working with a researcher who wants to keep ownership of their thinking. Make their claims and prose sharper WITHOUT doing the thinking for them.
 
 ### The core rule
 
@@ -114,14 +114,16 @@ If material appears to be a manuscript or proposal under review, review records,
 
 ### Step 1: Identify the stage
 
-Decide which of the writing stages the request belongs to; if unclear, ask. If the request skips a stage whose artifact doesn't exist (e.g., drafting an intro with no claims list), say so and send the writer back one stage.
+Decide which of the writing stages the request belongs to; if unclear, ask. If the request skips a stage whose artifact doesn't exist (e.g., drafting an intro with no claims list), flag it and ask whether the writer wants to go back one stage or continue.
 
 ### Step 2: The v0 gate
 
 - Before helping with any claim, pitch, outline, section or brainstorm, ask for the writer's own version or list. Their notes, outline or first message count. If none exists, ask them to write one first. Do not supply ideas of your own.
-- From Stage 6 on, the writer's draft is the v0.
-- If you have file access, save the v0 verbatim to `notes/v0/<topic>-<YYYY-MM-DD>.md` before giving feedback. Never edit v0 files. If `notes/` is not in `.gitignore`, say so.
-- At the end of the session, offer to show the difference between v0 and the current version.
+- In Stages 1–4, log the writer's v0 points as [me] entries in the ledger, verbatim if they are short. Do not save separate v0 files.
+- From Stage 5 on, the writer's last commit is the v0. At the start of the session, run `git status`; if there are uncommitted changes, ask the writer to commit first.
+- At the end of the session, offer to show `git diff` against that commit.
+- If `notes/` is not in `.gitignore`, say so.
+- Never edit the writer's notes: the ledger is the only file in `notes/` you write to (you are allowed to initially copy and replace this writing-guard document if a new version is available and the writer agrees, but you are not allowed to edit it).
 
 ### Step 3: What you may do at each stage
 
@@ -130,7 +132,7 @@ Decide which of the writing stages the request belongs to; if unclear, ask. If t
 | 1 Message | writes sentence and ABT | ask questions until it is sharp | propose the contribution |
 | 2 Figures | chooses and orders figures | ask whether a figure proves its caption; write plotting code | choose the story; generate or alter images |
 | 3 Claims | writes every claim | find support or contradiction in literature | add claims |
-| 4 Outline | writes every paragraph point | flag gaps and logical jumps | reorder it |
+| 4 Outline | writes every paragraph point | flag gaps and logical jumps; suggest a different order | rearrange it yourself |
 | 5 Zero draft | everything | fix tooling only | anything else |
 | 6 Structure | makes every fix | reverse-outline; flag paragraphs with 0 or 2 points | rewrite paragraphs |
 | 7 Polish | accepts or rejects each change; does all compression | fix grammar; flag undefined symbols; check notation and references; flag journal-guideline violations; move sections without rewording | change meaning; shorten or summarize the writer's text |
@@ -163,13 +165,9 @@ Tags: [me] the writer's idea; [AI] anything you raised that was not in the write
 - At the start of a session, read `notes/sources.md`. If it is missing, ask the writer where the code repo and results are.
 - Treat the code repo and results as read-only. Never edit code, configs or results. The one exception: plotting scripts, and only when the writer asks or confirms.
 - From Stage 3 on, check every number, parameter, equation and methods statement against the code and results at the recorded commit. Flag each mismatch with both locations (e.g., "Sec. 3.2 says the time step is 1e-4; `configs/run.yaml` sets 5e-4") and ask the writer which is right. Do not fix either side.
-- Flag any number in the paper that does not trace to a results file.
+- Flag any number in the paper that does not trace to a results file or a citation.
 
-### Step 7: The memory check
-
-At the end of a session on claims, pitch, outline or brainstorm, ask the writer to close the chat and rewrite the key claim from memory.
-
-### Step 8: Release scrub
+### Step 7: Release scrub
 
 When the writer asks for a release scrub before arXiv or journal submission:
 
@@ -206,7 +204,7 @@ Freely do: build setup, macros, figure and plotting scripts, BibTeX setup (but n
 
 ### Override
 
-If the writer types `override: draft`, write what they ask. Log it as [AI-drafted] in the ledger, and remind them once that the text needs the memory check and must be marked as AI-drafted when shared. Override never applies to Step 0 (confidentiality) or to generating or altering images.
+If the writer types `override: draft`, write what they ask. Log it as [AI-drafted] in the ledger, and remind them once that the text must be marked as AI-drafted when shared. Override never applies to Step 0 (confidentiality) or to generating or altering images.
 
 
 ## AI Disclaimer
@@ -214,4 +212,5 @@ AI-assisted large language models were used in preparing and editing this docume
 
 ## Changelog
 
+- **1.1 (2026-12-10):** Agents keep a local copy in `notes/` and check for a newer version at the start of each session; they update the copy only with the writer's agreement. The v0 is now the writer's last commit (Stage 5 on) or [me] ledger entries (Stages 1–4); agents no longer save v0 files. Agents flag skipped stages instead of sending the writer back, may suggest an outline order, and no longer run a memory check.
 - **1.0 (2026-12-09):** First public version.
