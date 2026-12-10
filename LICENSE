@@ -1,6 +1,24 @@
+This repository holds the source for benjasperson.com. Its parts are licensed
+differently.
+
+1. Site code (HTML, CSS and JavaScript) is under the MIT License below.
+
+2. Documents in resources/ are under the Creative Commons Attribution 4.0
+   International License (CC BY 4.0), as each document states:
+   https://creativecommons.org/licenses/by/4.0/
+   The provenance script in resources/code-guidelines.md is also available
+   under the MIT License below.
+
+3. All other content, including text in content/, images, the CV and
+   publication files, is copyright (c) Benjamin A. Jasperson. All rights
+   reserved. Published figures may be subject to the copyright of their
+   original publishers.
+
+--------------------------------------------------------------------------------
+
 The MIT License (MIT)
 
-Copyright (c) 2022 Maruan Al-Shedivat.
+Copyright (c) 2026 Benjamin A. Jasperson
 
 Permission is hereby granted, free of charge, to any person obtaining a copy of
 this software and associated documentation files (the "Software"), to deal in
