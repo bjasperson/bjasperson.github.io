@@ -1,3 +1,6 @@
+## Dec 11, 2026
+Our preprint, [Critical phase-field fracture dynamics learnt by fine-tuning vision transformers with crack driving forces](https://arxiv.org/abs/2612.17808), is on arXiv.
+
 ## Nov 19, 2026
 
 Our preprint, [Emergent Fatigue Dynamics from Foundational Interatomic Potentials](https://arxiv.org/abs/2611.26533), is on arXiv.
