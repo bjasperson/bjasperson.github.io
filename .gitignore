@@ -1,2 +1,26 @@
 .DS_Store
 Thumbs.db
+
+# Local planning notes and the saved Resources page
+TODO.md
+resources-page.patch
+
+# Claude Code and editor files from local sessions
+.claude
+.mcp.json
+.vscode
+.idea
+
+# Shell and git config files that sandboxed sessions leave in the repo root
+/.bash_profile
+/.bashrc
+/.gitconfig
+/.gitmodules
+/.profile
+/.ripgreprc
+/.zprofile
+/.zshrc
+
+# Editor clutter
+*.swp
+*~
